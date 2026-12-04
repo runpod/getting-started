@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!application.py
+!handler.py
+!streaming_handler.py
+!test_input.json
