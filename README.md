@@ -1,10 +1,10 @@
-<h1 align="center">Runpod Developer Starter</h1>
+<h1 align="center">Get started with Runpod</h1>
 
 <p align="center">
   <strong>Learn locally. Make your first cloud request. Build something you can ship.</strong>
 </p>
 
-A set of guided Jupyter notebooks for building on [Runpod](https://www.runpod.io). Every notebook starts with a working example, explains what goes in and what comes back, and ends with a small exercise to make it your own.
+Twelve Jupyter notebooks that take you from Python on your laptop to an endpoint running on [Runpod](https://www.runpod.io), starting with no account, API key, GPU, or Docker. Every notebook starts with a working example, explains what goes in and what comes back, and ends with a small exercise to make it your own.
 
 - **No account needed to begin.** Local examples run on your laptop with no API key, GPU, or Docker.
 - **Safe by default.** Nothing touches the cloud until you switch it on, and every cloud step tells you what it may cost and how to clean up.
@@ -12,25 +12,13 @@ A set of guided Jupyter notebooks for building on [Runpod](https://www.runpod.io
 
 ## Quick start
 
-You need Python 3.11–3.14 (3.12 recommended). In a terminal, from this folder:
+You need Python 3.11–3.14 (3.12 recommended). In a terminal, from this folder, paste:
 
 ```bash
 python -m venv .venv
-```
-
-```bash
 source .venv/bin/activate        # Windows PowerShell: .\.venv\Scripts\Activate.ps1
-```
-
-```bash
 python -m pip install -e ".[notebooks,dev]"
-```
-
-```bash
 python -m ipykernel install --user --name runpod-starter --display-name "Runpod Starter"
-```
-
-```bash
 python -m jupyterlab
 ```
 
@@ -42,7 +30,9 @@ Notebook 00 checks your setup, installs anything missing, and helps you save an 
 
 | I want to… | Follow | You'll end up with |
 | --- | --- | --- |
-| Get started from scratch | 00 → 01 → 08 → 04 → 05 | A CPU web app, then your own custom worker |
+| Get started from scratch | 00 → 01 → 04 → 05 → 11 | A custom worker, then a shipped and verified endpoint |
+| Deploy a ready-made model or app | [Hub](https://docs.runpod.io/hub/overview) | A published project deployed to Serverless, with little setup |
+| Call a hosted model with nothing to deploy | [Public Endpoints](https://docs.runpod.io/hub/public-endpoints) | Results from a model Runpod runs for you |
 | Connect Runpod to my backend | 00 → 02 → 03 → 05 → 10 | Code that manages resources and handles job results |
 | Run Python on a GPU | 00 → 07 → 08 | A remote GPU function and an HTTP service |
 | Ship a custom worker | 00 → 04 → 05 → 06 → 09 → 10 → 11 | A packaged worker with an end-to-end check |
@@ -98,9 +88,10 @@ The notebooks teach; the examples are code you can copy into your own project.
 | API | Base URL | Used for |
 | --- | --- | --- |
 | Resource API | `https://api.runpod.io/v2` | Pods, endpoint settings, catalog, volumes |
-| Job API | `https://api.runpod.ai/v2/{endpoint_id}` | `/run`, `/runsync`, `/status/{job_id}`, `/stream/{job_id}` |
+| Job API (queue endpoints) | `https://api.runpod.ai/v2/{endpoint_id}` | `/run`, `/runsync`, `/status/{job_id}`, `/stream/{job_id}` |
+| Load-balancer endpoints | `https://{endpoint_id}.api.runpod.ai` | The HTTP routes your own service defines |
 
-HTTP services built with Flash use the URL and routes printed when you deploy them.
+Queue endpoints use the Job API routes. Load-balancer endpoints call your service's own routes directly on their own URL, not the queue routes. HTTP services built with Flash use the URL and routes printed when you deploy them.
 
 ## Need help?
 
