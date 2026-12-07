@@ -12,9 +12,11 @@ Twelve Jupyter notebooks that take you from Python on your laptop to an endpoint
 
 ## Quick start
 
-You need Python 3.11–3.14 (3.12 recommended). In a terminal, from this folder, paste:
+You need Git and Python 3.11–3.14 (3.12 recommended). In a terminal, paste:
 
 ```bash
+git clone https://github.com/runpod/getting-started.git
+cd getting-started
 python -m venv .venv
 source .venv/bin/activate        # Windows PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -e ".[notebooks,dev]"
