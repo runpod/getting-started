@@ -20,7 +20,7 @@ Runpod can build this worker straight from a GitHub repository, so you need no D
 1. Fork this repository to your own GitHub account. The console only lists repositories you own, forked, or that belong to your organizations, and one Runpod account can link one GitHub account.
 2. In the [console settings](https://console.runpod.io/user/settings), open **Connections**, click **Connect** on the GitHub card, authorize, choose which repositories Runpod can read, and save.
 3. In **Serverless**, click **New Endpoint** and choose your fork under **Import Git Repository**. Set **Branch** to `main` and **Dockerfile Path** to `examples/queue-worker/Dockerfile`. Open **Advanced settings** and set **Build context** to `examples/queue-worker`. Click **Next**.
-4. Set **Endpoint Type** to Queue, name the endpoint, keep minimum/active workers at 0 and maximum at 1, and click **Deploy Endpoint**. Choose **CPU** as the worker type; the code needs no GPU. The verification run in `docs/verification.md` used a 2 vCPU, 8 GB RAM worker. Watch the **Builds** tab until it reads Completed. Open the build logs if it fails.
+4. Set **Endpoint Type** to Queue, name the endpoint, choose **CPU** as the worker type, keep minimum/active workers at 0 and maximum at 1, and click **Deploy Endpoint**. The code needs no GPU. The verification run in `docs/verification.md` used a 2 vCPU, 8 GB RAM worker. Watch the **Builds** tab until it reads Completed. Open the build logs if it fails.
 5. Submit the included test input. The request body is exactly `test_input.json`:
 
    ```json
