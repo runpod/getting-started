@@ -37,29 +37,20 @@ Local reports are under the ignored `artifacts/acceptance/` directory. Successfu
 
 The custom Docker image was built and exercised locally. The same worker modules were deployed through the SDK for cloud acceptance; publishing/pulling this particular image through an external registry was not exercised. The Jupyter UI and different API-key permission combinations were not automated. No performance benchmark or capacity guarantee is claimed.
 
-## Pending: GitHub-to-Serverless smoke test
+## GitHub-to-Serverless smoke test
 
-**Status: not yet run.** The GitHub deployment path in notebook 04 and `examples/queue-worker/README.md` was checked against the published Runpod documentation only; no live Runpod account was used and nothing was deployed. Two facts are undocumented and must be verified live:
+**Status: verified on 2026-12-08.** The GitHub deployment path in notebook 04 and `examples/queue-worker/README.md` was run end to end on Runpod through **Serverless → New Endpoint → Import Git Repository**: build, deploy, and one queue request. It was tested from a fork whose `main` was identical to this repository at the commit below. This record covers that single run only; it makes no performance, load, or GPU claims.
 
-- **Build context.** Runpod's docs define the **Dockerfile Path** field but do not say how the build context is chosen for a Dockerfile in a subfolder. The Dockerfile needs `examples/queue-worker` as its context.
-- **CPU workers.** The docs name only **GPU Configuration** for the Import Git Repository flow. Whether a CPU worker can be chosen there is unconfirmed.
-
-Steps (use a disposable endpoint; min workers 0, max 1):
-
-1. Fork the repository, push the commit to test, and connect GitHub under Runpod **Settings → Connections**.
-2. In **Serverless → New Endpoint → Import Git Repository**, pick the fork, branch `main`, **Dockerfile Path** `examples/queue-worker/Dockerfile`, **Endpoint Type** Queue. Note whether CPU workers are offered.
-3. Click **Deploy Endpoint** and watch the **Builds** tab. Pass: status reaches Completed. Record whether `COPY requirements.txt` succeeded (context `examples/queue-worker`) or failed (context repository root); if it failed, update both guides.
-4. Open the endpoint's **Requests** tab, enter the contents of `examples/queue-worker/test_input.json`, click **Run**. Pass: `"status": "COMPLETED"`, `words` 6, `unique_words` 5, first top word `build` with count 2.
-5. Always delete the disposable endpoint, even if the build or request failed or you stop early: from the three-dots menu choose **Delete Endpoint** and type the endpoint name. Pass: the endpoint no longer appears in the Serverless list. Record a failed or abandoned run in the table too.
-6. Fill in the record below, then remove the "pending" wording in notebook 04 and the worker README and write the exact worker choice into both guides.
+- **Build context.** Import Git Repository has a **Build context** field under **Advanced settings**. It defaults to `.` (the repository root). With the default, the build fails at `COPY requirements.txt` (`"/requirements.txt": not found`) because the example's files are not at the repository root. With **Build context** set to `examples/queue-worker`, the build completes. Both guides now say to set it.
+- **CPU workers.** The flow offers a **Worker type** choice of GPU or CPU, so a CPU worker can be selected. The example needs no GPU.
 
 | Item | Result |
 | --- | --- |
-| Tested commit (full SHA) | _not yet run_ |
-| Tested on (date) | _not yet run_ |
-| Build completed | _not yet run_ |
-| Build context | _not yet run_ |
-| CPU workers offered in Import Git Repository | _not yet run_ |
-| Worker choice used | _not yet run_ |
-| `test_input.json` → 6 words, 5 unique, top word `build` ×2 | _not yet run_ |
-| Endpoint deleted and absent from list | _not yet run_ |
+| Tested commit (full SHA) | `b341619a75b3b456bda89d82bfbc009d80158932` |
+| Tested on (date) | 2026-12-08 |
+| Build completed | Yes, with **Build context** `examples/queue-worker` (image built and pushed in under one minute) |
+| Build with the default context (`.`) | Fails at `COPY requirements.txt` |
+| CPU workers offered in Import Git Repository | Yes (Worker type: GPU or CPU) |
+| Worker choice used | CPU, 2 vCPUs, 8 GB RAM; minimum workers 0, maximum workers 1 |
+| `test_input.json` → 6 words, 5 unique, top word `build` ×2 | Yes: status `COMPLETED`, `characters` 40, `words` 6, `unique_words` 5, top word `build` ×2; delay 4.33 s, execution 239 ms |
+| Endpoint deleted and absent from list | Yes |

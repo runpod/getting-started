@@ -19,8 +19,8 @@ Runpod can build this worker straight from a GitHub repository, so you need no D
 
 1. Fork this repository to your own GitHub account. The console only lists repositories you own, forked, or that belong to your organizations, and one Runpod account can link one GitHub account.
 2. In the [console settings](https://console.runpod.io/user/settings), open **Connections**, click **Connect** on the GitHub card, authorize, choose which repositories Runpod can read, and save.
-3. In **Serverless**, click **New Endpoint** and choose your fork under **Import Git Repository**. Set **Branch** to `main` and **Dockerfile Path** to `examples/queue-worker/Dockerfile`. Click **Next**.
-4. Set **Endpoint Type** to Queue, name the endpoint, keep minimum/active workers at 0 and maximum at 1, and click **Deploy Endpoint**. Runpod's docs name **GPU Configuration** as the hardware field for this flow and do not mention CPU workers there; the code needs no GPU, and the exact worker choice is recorded in `docs/verification.md` once tested. Watch the **Builds** tab until it reads Completed. Open the build logs if it fails.
+3. In **Serverless**, click **New Endpoint** and choose your fork under **Import Git Repository**. Set **Branch** to `main` and **Dockerfile Path** to `examples/queue-worker/Dockerfile`. Open **Advanced settings** and set **Build context** to `examples/queue-worker`. Click **Next**.
+4. Set **Endpoint Type** to Queue, name the endpoint, choose **CPU** as the worker type, keep minimum/active workers at 0 and maximum at 1, and click **Deploy Endpoint**. The code needs no GPU. The verification run in `docs/verification.md` used a 2 vCPU, 8 GB RAM worker. Watch the **Builds** tab until it reads Completed. Open the build logs if it fails.
 5. Submit the included test input. The request body is exactly `test_input.json`:
 
    ```json
@@ -31,7 +31,7 @@ Runpod can build this worker straight from a GitHub repository, so you need no D
 6. Check the response: the output pane should show `"status": "COMPLETED"` with `"words": 6`, `"unique_words": 5`, and `{"word": "build", "count": 2}` as the first top word.
 7. Clean up, whether the run succeeded, the build or request failed, or you are abandoning the exercise: in **Serverless**, click the three dots on the test endpoint, choose **Delete Endpoint**, and type the endpoint name to confirm. Deletion is permanent and cancels queued or in-progress jobs. Confirm the endpoint is gone from your endpoint list; a failed build can still leave one behind. Pushing commits does not redeploy an endpoint; create a new GitHub release to update one.
 
-**Build context caveat.** The `Dockerfile` copies `requirements.txt` and the Python files from its own folder, so the build context must be `examples/queue-worker`. Runpod's documentation names the **Dockerfile Path** field but does not say how the build context is chosen for a Dockerfile in a subfolder, and this path has not yet been run against a live account (see `docs/verification.md`). If the build fails at `COPY requirements.txt`, the context is the repository root. Use the Docker Hub path below, or copy this folder's contents to the root of a new repository and leave **Dockerfile Path** at its default.
+**Build context.** The `Dockerfile` copies `requirements.txt` and the Python files from its own folder, so **Build context** (under **Advanced settings**) must be `examples/queue-worker`. The default is the repository root, and with the default the build fails at `COPY requirements.txt` with `"/requirements.txt": not found`. If you see that error, set **Build context** and deploy again.
 
 Images built this way are for Runpod only, builds that need a GPU while building are unsupported, and a Docker build step is limited to 30 minutes.
 
